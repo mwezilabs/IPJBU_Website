@@ -108,8 +108,8 @@ async function seed() {
     await Update.create({
       title:    'L\'IPJBU lance son site web officiel',
       date:     new Date().toISOString().slice(0, 10),
-      excerpt:  'L\'Initiative pour l\'Autopromotion Socio-économique de la Jeunesse au Burundi (IPJBU – DUHINDURINGENDO) lance officiellement son site web pour mieux communiquer avec ses bénéficiaires et partenaires.',
-      body:     'L\'IPJBU – DUHINDURINGENDO est fière d\'annoncer le lancement de son site web officiel.\n\nAgrée par Ordonnance Ministérielle n° 530/1158 du 12/05/2025, l\'association œuvre dans le secteur agro-pastoral au Burundi, avec pour mission de promouvoir l\'autopromotion de la jeunesse et des femmes vulnérables par le développement agro-pastoral durable.\n\nCe site est un espace d\'information sur nos programmes, nos activités et nos valeurs. Il permet également aux partenaires et bénéficiaires potentiels de prendre contact avec nous.\n\nSuivez nos actualités pour rester informé de nos prochaines activités de formation et de terrain.',
+      excerpt:  'L\'Initiative pour l\'Autopromotion Socio-économique de la Jeunesse au Burundi (IPJBU – DUHINDURE INGENDO) lance officiellement son site web pour mieux communiquer avec ses bénéficiaires et partenaires.',
+      body:     'L\'IPJBU – DUHINDURE INGENDO est fière d\'annoncer le lancement de son site web officiel.\n\nAgrée par Ordonnance Ministérielle n° 530/1158 du 12/05/2025, l\'association œuvre dans le secteur agro-pastoral au Burundi, avec pour mission de promouvoir l\'autopromotion de la jeunesse et des femmes vulnérables par le développement agro-pastoral durable.\n\nCe site est un espace d\'information sur nos programmes, nos activités et nos valeurs. Il permet également aux partenaires et bénéficiaires potentiels de prendre contact avec nous.\n\nSuivez nos actualités pour rester informé de nos prochaines activités de formation et de terrain.',
       imageUrl: '',
       category: 'général',
     })

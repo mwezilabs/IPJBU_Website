@@ -22,7 +22,7 @@ export default function MentionsLegales() {
             <h2 className="ml-block__title">{t('legal.editor.title')}</h2>
             <table className="ml-table">
               <tbody>
-                <tr><th>{t('legal.association')}</th><td>IPJBU – DUHINDURINGENDO</td></tr>
+                <tr><th>{t('legal.association')}</th><td>IPJBU – DUHINDURE INGENDO</td></tr>
                 <tr><th>{t('legal.fullName')}</th><td>{t('legal.association.full')}</td></tr>
                 <tr><th>{t('legal.status')}</th><td>{t('legal.association.status')}</td></tr>
                 <tr><th>{t('legal.address')}</th><td>{t('legal.address.value')}</td></tr>

@@ -38,7 +38,7 @@ export default function UpdateDetail() {
       element.setAttribute('content', value)
     }
 
-    document.title = `${update.title} | IPJBU – DUHINDURINGENDO`
+    document.title = `${update.title} | IPJBU – DUHINDURE INGENDO`
     setMeta('description', update.excerpt, 'name')
     setMeta('og:type', 'article')
     setMeta('og:title', update.title)

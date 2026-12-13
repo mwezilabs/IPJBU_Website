@@ -32,7 +32,7 @@ export default function Footer() {
           <Link to="/" className="footer__logo" aria-label={t('brand.logoLabel')}>
             <img src="/IpjbuLogo.jpg" alt={t('brand.logoAlt')} className="footer__logo-img" />
             <div>
-              <span className="footer__logo-name">IPJBU – DUHINDURINGENDO</span>
+              <span className="footer__logo-name">IPJBU – DUHINDURE INGENDO</span>
               <span className="footer__logo-sub">
                 {t('footer.motto')}
               </span>
@@ -69,7 +69,7 @@ export default function Footer() {
       </div>
 
       <div className="footer__bottom container">
-        <p>&copy; {year} <strong>IPJBU – DUHINDURINGENDO</strong>. {t('footer.rights')}</p>
+        <p>&copy; {year} <strong>IPJBU – DUHINDURE INGENDO</strong>. {t('footer.rights')}</p>
         <p>{t('footer.legal')}</p>
       </div>
     </footer>

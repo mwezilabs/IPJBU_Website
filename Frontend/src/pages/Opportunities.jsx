@@ -34,7 +34,7 @@ export default function Opportunities() {
     <div className="opp-page">
       <div className="page-hero">
         <div className="container page-hero__inner">
-          <span className="page-hero__label">IPJBU – DUHINDURINGENDO</span>
+          <span className="page-hero__label">IPJBU – DUHINDURE INGENDO</span>
           <div className="opp__hero-row">
             <div>
               <h1 className="page-hero__title">{t('opp.hero.title')}</h1>

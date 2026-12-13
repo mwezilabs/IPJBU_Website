@@ -1,60 +1,150 @@
-# IPJBU deployment
+# IPJBU – Deployment Guide
 
-Deploy the frontend and backend as separate services. Do not reuse Afaco
-deployment URLs, MongoDB databases, or credentials.
+## 1. Deployment Overview
 
-## Vercel frontend
+The IPJBU application consists of two independently deployed services:
 
-- Import this repository and set the project root to `Frontend`.
-- Use `npm install` for installation and `npm run build` for the build.
-- Set the output directory to `dist`.
-- Add `VITE_API_BASE_URL` to the Vercel environment variables for every
-  environment that you deploy. Its value is the HTTPS URL of the new IPJBU
-  Render service, without a trailing slash (for example,
-  `https://ipjbu-api.onrender.com`).
-- The production build fails if this variable is missing or is not HTTPS. This
-  avoids silently shipping a frontend that sends API requests to Vercel itself.
-- `Frontend/vercel.json` provides the SPA rewrite for client-side routes.
+- **Frontend:** Hosted on Vercel.
+- **Backend:** Hosted on Render.
 
-## Render backend
+The application uses MongoDB Atlas for database management and ImageKit for image storage.
 
-- Create a new Web Service from this repository and set the root directory to
-  `Backend`.
-- Use `npm install` as the build command and `npm start` as the start command.
-- Set `NODE_ENV=production`.
-- Add the variables listed in `Backend/.env.example` in the Render service
-  settings. Use the new IPJBU Atlas connection string and credentials, not the
-  local ignored `.env` file. Set `CLIENT_ORIGIN` to the exact Vercel production
-  URL. Additional allowed origins, such as a custom domain, can be comma
-  separated. Do not include a trailing slash.
-- Generate a new long random `JWT_SECRET`. Do not reuse an Afaco secret.
-- Configure a verified sender/domain for Resend before relying on contact form
-  email delivery.
-- Uploaded images are stored in ImageKit; do not rely on Render's local
-  filesystem for persistent uploads.
+All IPJBU services must use dedicated infrastructure and credentials. Do not reuse Afaco deployment URLs, databases, or credentials.
 
-The API health endpoint is `/api/health`.
+## 2. Frontend Deployment (Vercel)
 
-## MongoDB Atlas
+### Project Configuration
 
-- Use an IPJBU-specific database and database user. The application will create
-  collections as it writes records.
-- Allow Render to connect to the cluster in the Atlas network access settings.
-- Keep the connection string only in Render's `MONGO_URI` environment variable;
-  never commit credentials.
+Import the IPJBU repository into Vercel and configure the following settings:
 
-## ImageKit and admin setup
+| Setting | Value |
+|---|---|
+| Project Root Directory | `Frontend` |
+| Install Command | `npm install` |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
 
-- Create or select the IPJBU ImageKit account and set its public key, private
-  key, and URL endpoint in Render. Keep the private key secret.
-- After the backend is deployed and connected to the new Atlas database, create
-  the initial admin and default site records by running `npm run seed` from the
-  `Backend` directory with `ADMIN_USERNAME` and `ADMIN_PASSWORD` supplied only
-  for that one-off command. Use a unique strong password and do not commit or
-  leave these values in source control.
+### Environment Variables
 
-## Local production build check
+Configure the following environment variable in Vercel for every deployment environment:
 
-Set `VITE_API_BASE_URL` to the new HTTPS Render URL, then run
-`npm run build` from `Frontend`. The API URL is intentionally not stored in a
-tracked production environment file.
+| Variable | Description |
+|---|---|
+| `VITE_API_BASE_URL` | HTTPS URL of the IPJBU backend service on Render, without a trailing slash. |
+
+Example:
+
+`https://ipjbu-api.onrender.com`
+
+The production build requires this variable to be configured with a valid HTTPS URL. This ensures that frontend API requests are directed to the correct backend service.
+
+### Routing Configuration
+
+The file `Frontend/vercel.json` contains the SPA rewrite configuration required for client-side routing.
+
+## 3. Backend Deployment (Render)
+
+### Service Configuration
+
+Create a new Render Web Service using the IPJBU repository.
+
+Configure the following settings:
+
+| Setting | Value |
+|---|---|
+| Root Directory | `Backend` |
+| Build Command | `npm install` |
+| Start Command | `npm start` |
+| Environment | `NODE_ENV=production` |
+
+### Environment Variables
+
+Configure the environment variables documented in `Backend/.env.example` within the Render service settings.
+
+Important configuration requirements:
+
+- Use the dedicated IPJBU MongoDB Atlas connection string.
+- Set `CLIENT_ORIGIN` to the exact production URL of the Vercel frontend.
+- Additional allowed origins, including custom domains, may be configured as comma-separated values.
+- Do not include trailing slashes in origin URLs.
+- Generate a new, unique and securely random `JWT_SECRET`.
+- Configure a verified sender or domain in Resend before enabling contact form email delivery.
+
+Never use the local `.env` file as a source of production credentials.
+
+### API Health Check
+
+The backend exposes the following health endpoint:
+
+`/api/health`
+
+Use this endpoint to verify backend availability after deployment.
+
+## 4. Database Configuration (MongoDB Atlas)
+
+The IPJBU backend requires a dedicated MongoDB Atlas database and database user.
+
+Configuration requirements:
+
+1. Create an IPJBU-specific database.
+2. Create a dedicated database user.
+3. Configure Atlas Network Access to allow the Render service to connect to the cluster.
+4. Store the MongoDB connection string in the Render environment variable `MONGO_URI`.
+
+Collections are created by the application as records are written.
+
+Database credentials must remain private and must never be committed to the repository.
+
+## 5. Image Storage and Administration
+
+### ImageKit Configuration
+
+IPJBU uses ImageKit for uploaded image storage.
+
+Configure the following credentials in the Render environment settings:
+
+- ImageKit public key.
+- ImageKit private key.
+- ImageKit URL endpoint.
+
+The private key must remain confidential.
+
+Uploaded images should be stored through ImageKit rather than relying on Render's local filesystem for persistent storage.
+
+### Initial Administrator Setup
+
+After the backend has been deployed and successfully connected to the dedicated MongoDB Atlas database, initialize the administrator account and default site records.
+
+Run the following command from the `Backend` directory:
+
+`npm run seed`
+
+Provide `ADMIN_USERNAME` and `ADMIN_PASSWORD` only for this one-off command.
+
+Use a unique, strong administrator password. Do not commit these credentials or leave them in source control.
+
+## 6. Production Build Verification
+
+Before deploying the frontend, configure `VITE_API_BASE_URL` with the HTTPS URL of the deployed IPJBU backend.
+
+From the `Frontend` directory, execute:
+
+`npm run build`
+
+The production API URL is intentionally not stored in a tracked environment file. It must be configured through the deployment environment.
+
+Verify that the build completes successfully and that the frontend communicates with the correct backend service.
+
+## 7. Security and Deployment Requirements
+
+The following requirements apply to all IPJBU deployments:
+
+- Maintain separate infrastructure and credentials for IPJBU and Afaco.
+- Never commit API keys, database credentials, JWT secrets, or administrator passwords.
+- Use HTTPS for production API communication.
+- Store production environment variables in the respective hosting service settings.
+- Keep ImageKit private credentials confidential.
+- Use a dedicated MongoDB database and database user for IPJBU.
+- Avoid relying on local server storage for persistent uploaded images.
+
+These requirements help maintain deployment consistency, infrastructure separation, and application security.

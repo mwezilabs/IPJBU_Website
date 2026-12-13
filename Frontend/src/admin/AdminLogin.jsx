@@ -43,7 +43,7 @@ export default function AdminLogin() {
       <div className="adm-login__card">
         {/* Brand mark */}
         <div className="adm-login__brand" aria-hidden="true">
-          <img src="/IpjbuLogo.jpg" alt="Logo IPJBU – DUHINDURINGENDO" className="adm-login__brand-logo" />
+          <img src="/IpjbuLogo.jpg" alt="Logo IPJBU – DUHINDURE INGENDO" className="adm-login__brand-logo" />
         </div>
 
         <h1 className="adm-login__title">IPJBU Admin</h1>

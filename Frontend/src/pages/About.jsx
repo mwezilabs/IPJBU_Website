@@ -47,7 +47,7 @@ export default function About() {
           <div className="about__intro-grid">
             <div className="about__intro-text">
               <span className="section__label">{t('about.presentation.label')}</span>
-              <h2 className="section__title">IPJBU – DUHINDURINGENDO</h2>
+              <h2 className="section__title">IPJBU – DUHINDURE INGENDO</h2>
               <p style={{ color: 'var(--text-light)', lineHeight: 1.75, marginTop: '1rem' }}>
                 {t('about.presentation.one')}
               </p>
