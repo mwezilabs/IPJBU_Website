@@ -28,7 +28,7 @@ export default function Partners() {
 
       <div className="page-hero">
         <div className="container page-hero__inner">
-          <span className="page-hero__label">IPJBU – DUHINDURINGENDO</span>
+          <span className="page-hero__label">IPJBU – DUHINDURE INGENDO</span>
           <h1 className="page-hero__title">{t('partners.hero.title')}</h1>
           <p className="page-hero__sub">{t('partners.hero.sub')}</p>
         </div>

@@ -1,7 +1,7 @@
 {
   "name": "ipjbu-backend",
   "version": "1.0.0",
-  "description": "IPJBU – DUHINDURINGENDO website API server",
+  "description": "IPJBU – DUHINDURE INGENDO website API server",
   "main": "server.js",
   "type": "commonjs",
   "scripts": {

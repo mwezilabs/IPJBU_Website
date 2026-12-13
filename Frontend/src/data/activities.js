@@ -30,7 +30,7 @@ const OBJECTIVES = [
   {
     id: '4',
     icon: '🏭',
-    title: 'Micro-unités de transformation agroalimentaire',
+    title: 'Mise en place des micro-unités de transformation agroalimentaire',
     description:
       'Mettre en place des micro-unités de transformation agroalimentaire pour valoriser les productions locales, réduire les pertes post-récolte et créer de la valeur ajoutée.',
   },
@@ -47,10 +47,10 @@ const STEPS = [
   'Ciblage et identification des bénéficiaires',
   'Formation des formateurs',
   'Renforcement des capacités en techniques agro-pastorales',
-  'Implantation de points agro-pastoraux didactiques',
+  'Implantation des points agro-pastoraux didactiques',
   'Distribution de semences sélectionnées et de bétail/volailles de qualité',
   'Encadrement de la population cible',
-  'Initiation à la construction de stocks et à la conservation des récoltes',
+  'Initiation à la construction des stocks et à la conservation des récoltes',
   'Initiation à l\'effet boule de neige pour étendre la couverture à tout le pays',
   'Identification des marchés d\'écoulement',
   'Identification des sources d\'approvisionnement en semences et bétail de qualité',

@@ -58,7 +58,7 @@ router.post('/contact/submit', async (req, res, next) => {
         <p><strong>Message :</strong></p>
         <p style="white-space:pre-line;background:#f4f6f8;padding:1rem;border-radius:4px">${message}</p>
         <hr/>
-        <p style="color:#666;font-size:12px">Envoyé depuis le formulaire de contact du site IPJBU – DUHINDURINGENDO.</p>
+        <p style="color:#666;font-size:12px">Envoyé depuis le formulaire de contact du site IPJBU – DUHINDURE INGENDO.</p>
       `,
     })
 

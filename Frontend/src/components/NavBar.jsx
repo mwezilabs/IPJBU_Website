@@ -15,15 +15,15 @@ export default function NavBar() {
   const TOP_LINKS = [
     { to: '/',        label: t('nav.home'),    end: true },
     { to: '/about',   label: t('nav.about')             },
-    { to: '/gallery', label: t('nav.gallery')           },
-    { to: '/contact', label: t('nav.contact')           },
+    { to: '/news',          label: t('nav.news')          },
   ]
+  const CONTACT_LINK = { to: '/contact', label: t('nav.contact') }
 
   const MENU_LINKS = [
     { to: '/programmes',    label: t('nav.programmes')    },
     { to: '/partners',      label: t('nav.partners')      },
     { to: '/opportunities', label: t('nav.opportunities') },
-    { to: '/news',          label: t('nav.news')          },
+    { to: '/gallery', label: t('nav.gallery')           },
   ]
 
   useEffect(() => {
@@ -62,7 +62,7 @@ export default function NavBar() {
           <img src="/IpjbuLogo.jpg" alt={t('brand.logoAlt')} className="navbar__logo-img" />
           <span className="navbar__logo-text">
             <span className="navbar__logo-short">IPJBU</span>
-            <span className="navbar__logo-full">IPJBU&nbsp;–&nbsp;DUHINDURINGENDO</span>
+            <span className="navbar__logo-full">IPJBU&nbsp;–&nbsp;DUHINDURA INGENDO</span>
           </span>
         </Link>
 
@@ -99,6 +99,11 @@ export default function NavBar() {
                 </NavLink>
               ))}
             </div>
+
+            <NavLink to={CONTACT_LINK.to}
+              className={({ isActive }) => 'navbar__link' + (isActive ? ' navbar__link--active' : '')}>
+              {CONTACT_LINK.label}
+            </NavLink>
           </div>
         </nav>
 
@@ -139,6 +144,11 @@ export default function NavBar() {
             tabIndex={mobileOpen ? undefined : -1}
             onClick={closeAll}>{label}</NavLink>
         ))}
+
+        <NavLink to={CONTACT_LINK.to}
+          className={({ isActive }) => 'navbar__mobile-link' + (isActive ? ' navbar__mobile-link--active' : '')}
+          tabIndex={mobileOpen ? undefined : -1}
+          onClick={closeAll}>{CONTACT_LINK.label}</NavLink>
 
         <div className="navbar__mobile-bottom">
           <LanguageSwitcher mobile disabled={!mobileOpen} />
