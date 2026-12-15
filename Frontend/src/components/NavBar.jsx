@@ -12,19 +12,23 @@ export default function NavBar() {
   const dropRef  = useRef(null)
   const location = useLocation()
 
+  /* Desktop top-level links — left of the dropdown */
   const TOP_LINKS = [
-    { to: '/',        label: t('nav.home'),    end: true },
-    { to: '/about',   label: t('nav.about')             },
-    { to: '/news',          label: t('nav.news')          },
+    { to: '/',     label: t('nav.home'),  end: true },
+    { to: '/about',label: t('nav.about')           },
+    { to: '/news', label: t('nav.news')            },
   ]
-  const CONTACT_LINK = { to: '/contact', label: t('nav.contact') }
 
+  /* Links inside the "Menu" dropdown */
   const MENU_LINKS = [
     { to: '/programmes',    label: t('nav.programmes')    },
     { to: '/partners',      label: t('nav.partners')      },
     { to: '/opportunities', label: t('nav.opportunities') },
-    { to: '/gallery', label: t('nav.gallery')           },
+    { to: '/gallery',       label: t('nav.gallery')       },
   ]
+
+  /* Contact comes after the dropdown */
+  const CONTACT_LINK = { to: '/contact', label: t('nav.contact') }
 
   useEffect(() => {
     setDropOpen(false)
@@ -57,16 +61,20 @@ export default function NavBar() {
     <header className={`navbar${scrolled ? ' navbar--scrolled' : ''}`} role="banner">
       <div className="navbar__inner container">
 
+        {/* Logo */}
         <Link to="/" className="navbar__logo" onClick={closeAll}
           aria-label={t('brand.logoLabel')}>
           <img src="/IpjbuLogo.jpg" alt={t('brand.logoAlt')} className="navbar__logo-img" />
           <span className="navbar__logo-text">
             <span className="navbar__logo-short">IPJBU</span>
-            <span className="navbar__logo-full">IPJBU&nbsp;–&nbsp;DUHINDURA INGENDO</span>
+            <span className="navbar__logo-full">IPJBU &ndash; DUHINDURE INGENDO</span>
           </span>
         </Link>
 
+        {/* Desktop nav */}
         <nav className="navbar__links" aria-label={t('nav.mainAria')}>
+
+          {/* Top-level: Home, About, News */}
           {TOP_LINKS.map(({ to, label, end }) => (
             <NavLink key={to} to={to} end={end}
               className={({ isActive }) => 'navbar__link' + (isActive ? ' navbar__link--active' : '')}>
@@ -74,6 +82,7 @@ export default function NavBar() {
             </NavLink>
           ))}
 
+          {/* "Menu" dropdown: Programmes, Partners, Opportunities, Gallery */}
           <div
             className={`navbar__dropdown${dropOpen ? ' navbar__dropdown--open' : ''}${menuActive ? ' navbar__dropdown--active' : ''}`}
             ref={dropRef}
@@ -99,14 +108,17 @@ export default function NavBar() {
                 </NavLink>
               ))}
             </div>
-
-            <NavLink to={CONTACT_LINK.to}
-              className={({ isActive }) => 'navbar__link' + (isActive ? ' navbar__link--active' : '')}>
-              {CONTACT_LINK.label}
-            </NavLink>
           </div>
+
+          {/* Contact — after the dropdown */}
+          <NavLink to={CONTACT_LINK.to}
+            className={({ isActive }) => 'navbar__link' + (isActive ? ' navbar__link--active' : '')}>
+            {CONTACT_LINK.label}
+          </NavLink>
+
         </nav>
 
+        {/* Language switcher + Donate */}
         <div className="navbar__actions">
           <LanguageSwitcher />
           <Link to="/donate" className="navbar__donate" onClick={closeAll}>
@@ -114,6 +126,7 @@ export default function NavBar() {
           </Link>
         </div>
 
+        {/* Hamburger */}
         <button
           className={`navbar__hamburger${mobileOpen ? ' navbar__hamburger--open' : ''}`}
           onClick={() => setMobileOpen(o => !o)}
@@ -125,9 +138,12 @@ export default function NavBar() {
         </button>
       </div>
 
+      {/* Mobile drawer */}
       <nav id="mobile-menu"
         className={`navbar__mobile${mobileOpen ? ' navbar__mobile--open' : ''}`}
         aria-hidden={!mobileOpen}>
+
+        {/* Home, About, News */}
         {TOP_LINKS.map(({ to, label, end }) => (
           <NavLink key={to} to={to} end={end}
             className={({ isActive }) => 'navbar__mobile-link' + (isActive ? ' navbar__mobile-link--active' : '')}
@@ -135,8 +151,8 @@ export default function NavBar() {
             onClick={closeAll}>{label}</NavLink>
         ))}
 
+        {/* Menu divider + sub-links: Programmes, Partners, Opportunities, Gallery */}
         <div className="navbar__mobile-divider" aria-hidden="true">{t('nav.menu')}</div>
-
         {MENU_LINKS.map(({ to, label }) => (
           <NavLink key={to} to={to}
             className={({ isActive }) =>
@@ -145,14 +161,17 @@ export default function NavBar() {
             onClick={closeAll}>{label}</NavLink>
         ))}
 
+        {/* Contact — after the sub-links */}
         <NavLink to={CONTACT_LINK.to}
           className={({ isActive }) => 'navbar__mobile-link' + (isActive ? ' navbar__mobile-link--active' : '')}
           tabIndex={mobileOpen ? undefined : -1}
           onClick={closeAll}>{CONTACT_LINK.label}</NavLink>
 
+        {/* Language + Donate */}
         <div className="navbar__mobile-bottom">
           <LanguageSwitcher mobile disabled={!mobileOpen} />
-          <Link to="/donate" className="navbar__mobile-donate" tabIndex={mobileOpen ? undefined : -1} onClick={closeAll}>
+          <Link to="/donate" className="navbar__mobile-donate"
+            tabIndex={mobileOpen ? undefined : -1} onClick={closeAll}>
             {t('nav.donate')}
           </Link>
         </div>
