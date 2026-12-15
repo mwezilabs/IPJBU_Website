@@ -48,7 +48,7 @@ const STEPS = [
   'Formation des formateurs',
   'Renforcement des capacités en techniques agro-pastorales',
   'Implantation des points agro-pastoraux didactiques',
-  'Distribution de semences sélectionnées et de bétail/volailles de qualité',
+  'Distribution des semences sélectionnées et de bétail/volailles de qualité',
   'Encadrement de la population cible',
   'Initiation à la construction des stocks et à la conservation des récoltes',
   'Initiation à l\'effet boule de neige pour étendre la couverture à tout le pays',
